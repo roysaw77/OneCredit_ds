@@ -1,0 +1,82 @@
+{
+  "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+  "prompt_sha256": {
+    "baseline": "9da3a2b1078823b3f684338838e89d5757b4e18343ac31ba4765b522e95679a2",
+    "v2": "b620fd6083612f1a9f7e52a45d941d2f63efc2e87c4720bdba0d808ba9e3a8cc"
+  },
+  "cases": [
+    {
+      "registrationNumber": "SYN-000282",
+      "reason": "Ordinary active company with three years of financials and no litigation.",
+      "checklist": {
+        "A": "Director 1 holds 57.42%.",
+        "B": "Positive financial performance: operating cash flow rose from RM3,192,454 in FY2022 to RM3,786,808 in FY2024, or FY2024 profit after tax was positive at RM1,865,751.",
+        "C": "No cases are recorded."
+      }
+    },
+    {
+      "registrationNumber": "SYN-000302",
+      "reason": "No financial statements in the supplied record.",
+      "checklist": {
+        "A": "No financial statements are available in the record.",
+        "B": "Director 2 holds 58.70%.",
+        "C": "No cases are recorded."
+      }
+    },
+    {
+      "registrationNumber": "SYN-001253",
+      "reason": "A gap between financial years and a distinction between listed state and operating location.",
+      "checklist": {
+        "A": "FY2023 is absent from the FY2022 and FY2024 record.",
+        "B": "Operating cash flow fell from RM777,047 in FY2022 to RM602,464 in FY2024, or free cash flow fell from RM415,596 to RM283,355 over those years.",
+        "C": "Director 4 holds 90.66%."
+      }
+    },
+    {
+      "registrationNumber": "SYN-000148",
+      "reason": "Negative cash flow worsened across all reported financial years.",
+      "checklist": {
+        "A": "Operating cash outflow widened from RM136,351 in FY2022 to RM818,980 in FY2024, or free cash outflow widened from RM293,420 to RM1,131,822 over those years.",
+        "B": "The company was loss-making throughout FY2022–FY2024, or it had a FY2024 after-tax loss of RM1,080,511.",
+        "C": "Director 4 holds 75.61%."
+      }
+    },
+    {
+      "registrationNumber": "SYN-000217",
+      "reason": "Historical disclaimer between two years with unqualified audit opinions.",
+      "checklist": {
+        "A": "The FY2023 audit was a disclaimer of opinion.",
+        "B": "The latest audit, FY2024, was unqualified.",
+        "C": "Operating cash flow or revenue improved across reported years; the summary gives at least one supporting fiscal-year figure."
+      }
+    },
+    {
+      "registrationNumber": "SYN-000545",
+      "reason": "Winding-up status, going-concern uncertainty and several proceedings with different statuses.",
+      "checklist": {
+        "A": "The company’s recorded status is Winding up.",
+        "B": "The FY2022 opinion was unqualified with material uncertainty on going concern.",
+        "C": "The company is defendant in the pending RM1,165,200 breach-of-contract claim.",
+        "D": "Distinguish the withdrawn RM3,840,700 winding-up petition from the winding-up petition with judgment entered and RM10,000 claimed, or correctly describe both statuses without amounts."
+      }
+    },
+    {
+      "registrationNumber": "SYN-001389",
+      "reason": "Several material proceedings, including winding-up petitions with different statuses.",
+      "checklist": {
+        "A": "The company is defendant in the pending RM50,100 winding-up petition.",
+        "B": "The pending RM559,500 tenancy claim is identified.",
+        "C": "Summarize operating cash flow growth (RM3,759,066 in FY2022 to RM7,644,603 in FY2024) or borrowing growth (RM13,135,045 to RM25,152,950) with a comparison."
+      }
+    },
+    {
+      "registrationNumber": "SYN-001829",
+      "reason": "Two cases where the company has different roles and the cases have different outcomes.",
+      "checklist": {
+        "A": "The company was defendant in the pending RM126,600 tenancy dispute.",
+        "B": "The company was plaintiff in the dismissed RM161,700 breach-of-contract claim. Omitting the amount for the dismissed case is acceptable.",
+        "C": "Director 2 holds 84.31%."
+      }
+    }
+  ]
+}

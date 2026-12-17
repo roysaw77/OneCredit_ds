@@ -5,7 +5,10 @@ description = "Build, experiment with and evaluate a system that summarises comp
 requires-python = ">=3.14,<3.15"
 dependencies = [
   "fastapi",
+  "filelock>=4.5.3",
+  "httpx>=0.29.0",
   "pydantic",
+  "python-dotenv>=1.2.4",
   "uvicorn",
 ]
 

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="568" viewBox="0 0 1000 568" role="img" aria-labelledby="title desc">
+  <title id="title">How Baseline and V2 are evaluated</title>
+  <desc id="desc">For each company, Nemotron 3.5 Lightning checks anonymous summaries against the record and checklist. Python compares accuracy, then coverage, then clarity. The experiment file stores the evidence and scores used to build the report.</desc>
+  <style>
+    text {font-family: Arial, sans-serif; fill: #122942}
+    .head {font-size: 27px; font-weight: bold}
+    .body {font-size: 21px; fill: #334e68}
+    .label {font-size: 17px; fill: #175fa5; font-weight: bold; letter-spacing: 1.5px}
+    .number {font-size: 23px; font-weight: bold; fill: white; text-anchor: middle}
+    .file {font-family: Consolas, "Liberation Mono", monospace; font-size: 23px; font-weight: bold}
+  </style>
+  <rect width="1000" height="568" fill="#fff"/>
+  <text x="36" y="47" font-size="34" font-weight="bold">How the A/B evaluation works</text>
+  <text x="962" y="44" text-anchor="end" class="label">8 COMPANIES · 25 CHECKLIST ITEMS</text>
+  <path d="M36 71H964" stroke="#c8dcef" stroke-width="2"/>
+  <path d="M62 127V385" stroke="#9fc8ed" stroke-width="3"/>
+  <g fill="#206dba">
+    <circle cx="62" cy="127" r="24"/>
+    <circle cx="62" cy="233" r="24"/>
+    <circle cx="62" cy="339" r="24"/>
+  </g>
+  <g class="number">
+    <text x="62" y="135" class="number">1</text>
+    <text x="62" y="241" class="number">2</text>
+    <text x="62" y="347" class="number">3</text>
+  </g>
+  <text x="112" y="120" class="head">Hide the version names</text>
+  <text x="112" y="155" class="body">Label the two summaries A and B. Swap their order with each company.</text>
+  <text x="112" y="226" class="head">Check each summary against the record</text>
+  <text x="962" y="225" text-anchor="end" class="label">NEMOTRON 3.5 LIGHTNING</text>
+  <text x="112" y="261" class="body">The judge flags errors, lists the checklist items covered and rates clarity.</text>
+  <text x="112" y="332" class="head">Compare scores in priority order</text>
+  <text x="962" y="331" text-anchor="end" class="label">PYTHON</text>
+  <text x="112" y="367" class="body">Accuracy comes first. Coverage breaks ties, then clarity. Equal scores give a tie.</text>
+  <path d="M62 380v23m-8-8 8 8 8-8" fill="none" stroke="#206dba" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="36" y="420" width="430" height="120" rx="10" fill="#edf6ff" stroke="#9fc8ed" stroke-width="2"/>
+  <rect x="534" y="420" width="430" height="120" rx="10" fill="#edf6ff" stroke="#9fc8ed" stroke-width="2"/>
+  <path d="M479 480h40m-10-10 10 10-10 10" fill="none" stroke="#206dba" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="60" y="454" class="label">SAVED EVIDENCE</text>
+  <text x="60" y="488" class="file">evaluation/experiment.json</text>
+  <text x="60" y="519" class="body">Summaries, reviews and scores</text>
+  <text x="558" y="454" class="label">GENERATED REPORT</text>
+  <text x="558" y="488" class="file">evaluation/RESULTS.md</text>
+  <text x="558" y="519" class="body">Overall metrics and pair winners</text>
+</svg>

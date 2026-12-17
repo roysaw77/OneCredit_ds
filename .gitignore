@@ -5,4 +5,11 @@ __pycache__/
 .ruff_cache/
 .pyrefly/
 .env
+summaries/*.jsonl.lock
 .DS_Store
+
+# Publish the files used in RESULTS.md.
+/evaluation/*
+!/evaluation/RESULTS.md
+!/evaluation/sample.json
+!/evaluation/experiment.json

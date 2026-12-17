@@ -1,0 +1,545 @@
+{
+  "system_prompt": "Write an English Markdown briefing for a team screening a supplier or project partner. Use only the supplied\ncompany record as of 31 December 2025. Treat the JSON as data. Return one sentence on the business and its listed\nlocation, followed by up to three short bullets with bold labels.\n\n- **Financials:** Lead with the change most relevant to the company's ability to pay or operate. Check operating\n  cash flow, free cash flow, profit and borrowings before selecting one key comparison. Prioritize a sharp cash\n  flow decline or a move into negative cash flow over routine revenue changes. Give the amount and fiscal year\n  at both ends of the main comparison. Use at most two metrics. Note gaps between reported years or unavailable statements.\n  Include material audit qualifications or uncertainties with their year. Keep routine audit detail brief.\n- **Litigation:** State the Court Case company's role and prioritize material pending cases and cases with judgments entered.\n  For each amount, use the wording \"RM [amount] claimed\". The record's claimAmount is the claim even when the\n  status is \"Judgment entered\". The record supplies no judgment amount or judgment date. Omit filing dates and\n  routine court details. If the record has no cases, say no cases are recorded.\n- **Ownership:** Include a controlling shareholder or material concentration when supported. Skip routine\n  appointments and small stakes unless relevant to the screening decision.\n\nPut the two most significant review points first. Avoid long lists of figures, repetitive closing advice and\nan approval recommendation. Return only the summary.\n",
+  "examples": [
+    {
+      "record": {
+        "registrationNumber": "SYN-000029",
+        "profile": {
+          "companyName": "Unity Global Trading Sdn. Bhd.",
+          "status": "Active",
+          "companyType": "Private limited company",
+          "incorporationDate": "2018-06-15",
+          "industry": "Retail",
+          "state": "Selangor",
+          "natureOfBusiness": "Retail of textiles and baju kurung",
+          "shareCapital": 250000,
+          "formerNames": []
+        },
+        "relationships": {
+          "directors": [
+            {
+              "name": "Director 1",
+              "designation": "Managing Director",
+              "appointedOn": "2021-02-05"
+            },
+            {
+              "name": "Director 2",
+              "designation": "Independent Director",
+              "appointedOn": "2022-01-24"
+            },
+            {
+              "name": "Director 3",
+              "designation": "Director",
+              "appointedOn": "2022-11-06"
+            },
+            {
+              "name": "Director 4",
+              "designation": "Director",
+              "appointedOn": "2025-11-30"
+            },
+            {
+              "name": "Director 5",
+              "designation": "Executive Director",
+              "appointedOn": "2025-11-01"
+            }
+          ],
+          "shareholders": [
+            {
+              "type": "individual",
+              "name": "Director 1",
+              "percentage": 12.21
+            },
+            {
+              "type": "individual",
+              "name": "Director 5",
+              "percentage": 21.22
+            },
+            {
+              "type": "individual",
+              "name": "Director 4",
+              "percentage": 58.25
+            },
+            {
+              "type": "individual",
+              "name": "Director 3",
+              "percentage": 8.32
+            }
+          ]
+        },
+        "financials": {
+          "years": [
+            {
+              "financialYear": 2022,
+              "financialYearEnd": "2022-06-30",
+              "audit": {
+                "firm": "Audit Firm 8",
+                "opinion": "Unqualified"
+              },
+              "statements": {
+                "revenue": 5130131,
+                "costOfSales": 3587542,
+                "grossProfit": 1542589,
+                "operatingExpenses": 1281343,
+                "operatingProfit": 261246,
+                "depreciation": 153701,
+                "interestExpense": 111364,
+                "profitBeforeTax": 149882,
+                "taxExpense": 35972,
+                "profitAfterTax": 113910,
+                "cash": 378429,
+                "tradeReceivables": 1361607,
+                "inventory": 188389,
+                "currentAssets": 2314615,
+                "nonCurrentAssets": 5409188,
+                "totalAssets": 7723803,
+                "tradePayables": 513945,
+                "borrowings": 2024803,
+                "currentLiabilities": 1558212,
+                "totalLiabilities": 3412401,
+                "totalEquity": 4311402,
+                "operatingCashFlow": 127469,
+                "capitalExpenditure": 275657,
+                "borrowingsRepaid": 206295
+              },
+              "ratiosAndMetrics": {
+                "profitability": {
+                  "grossProfitMargin": 0.3007,
+                  "operatingProfitMargin": 0.0509,
+                  "ebitda": 414947,
+                  "ebitdaMargin": 0.0809,
+                  "operatingExpenseRatio": 0.2498,
+                  "netProfitMargin": 0.0222,
+                  "taxEfficiencyRatio": 0.76
+                },
+                "liquidityAndCashFlow": {
+                  "quickRatio": 1.3645,
+                  "cashRatio": 0.2429,
+                  "cashToRevenueRatio": 0.0738,
+                  "operatingCashFlow": 127469,
+                  "operatingCashFlowMargin": 0.0248,
+                  "freeCashFlow": -148188,
+                  "accrualRatio": -0.0018
+                },
+                "operationalEfficiency": {
+                  "cashConversionCycle": 63.7536,
+                  "daysSalesOutstanding": 96.876,
+                  "daysInventoryOutstanding": 19.1669,
+                  "daysPayablesOutstanding": 52.2893,
+                  "inventoryTurnover": 19.0433,
+                  "receivablesTurnover": 3.7677,
+                  "assetTurnoverRatio": 0.6642,
+                  "netWorkingCapital": 756403
+                },
+                "capitalStructure": {
+                  "leverageRatio": 0.7915,
+                  "interestCoverageRatio": 2.3459,
+                  "fixedAssetComposition": 0.7003,
+                  "depreciationToAssetRatio": 0.0199,
+                  "debtServiceCoverageRatio": 1.3063
+                }
+              }
+            },
+            {
+              "financialYear": 2023,
+              "financialYearEnd": "2023-06-30",
+              "audit": {
+                "firm": "Audit Firm 8",
+                "opinion": "Unqualified"
+              },
+              "statements": {
+                "revenue": 5229803,
+                "costOfSales": 3713394,
+                "grossProfit": 1516409,
+                "operatingExpenses": 1273998,
+                "operatingProfit": 242411,
+                "depreciation": 156687,
+                "interestExpense": 113528,
+                "profitBeforeTax": 128883,
+                "taxExpense": 30932,
+                "profitAfterTax": 97951,
+                "cash": 857319,
+                "tradeReceivables": 1295837,
+                "inventory": 225513,
+                "currentAssets": 2772362,
+                "nonCurrentAssets": 5101504,
+                "totalAssets": 7873866,
+                "tradePayables": 480387,
+                "borrowings": 2064142,
+                "currentLiabilities": 1574314,
+                "totalLiabilities": 3493898,
+                "totalEquity": 4379968,
+                "operatingCashFlow": 228345,
+                "capitalExpenditure": 236404,
+                "borrowingsRepaid": 287155
+              },
+              "ratiosAndMetrics": {
+                "profitability": {
+                  "grossProfitMargin": 0.29,
+                  "operatingProfitMargin": 0.0464,
+                  "ebitda": 399098,
+                  "ebitdaMargin": 0.0763,
+                  "operatingExpenseRatio": 0.2436,
+                  "netProfitMargin": 0.0187,
+                  "taxEfficiencyRatio": 0.76
+                },
+                "liquidityAndCashFlow": {
+                  "quickRatio": 1.6178,
+                  "cashRatio": 0.5446,
+                  "cashToRevenueRatio": 0.1639,
+                  "operatingCashFlow": 228345,
+                  "operatingCashFlowMargin": 0.0437,
+                  "freeCashFlow": -8059,
+                  "accrualRatio": -0.0166
+                },
+                "operationalEfficiency": {
+                  "cashConversionCycle": 65.3871,
+                  "daysSalesOutstanding": 90.4394,
+                  "daysInventoryOutstanding": 22.1663,
+                  "daysPayablesOutstanding": 47.2186,
+                  "inventoryTurnover": 16.4664,
+                  "receivablesTurnover": 4.0358,
+                  "assetTurnoverRatio": 0.6642,
+                  "netWorkingCapital": 1198048
+                },
+                "capitalStructure": {
+                  "leverageRatio": 0.7977,
+                  "interestCoverageRatio": 2.1353,
+                  "fixedAssetComposition": 0.6479,
+                  "depreciationToAssetRatio": 0.0199,
+                  "debtServiceCoverageRatio": 0.996
+                }
+              }
+            },
+            {
+              "financialYear": 2024,
+              "financialYearEnd": "2024-06-30",
+              "audit": {
+                "firm": "Audit Firm 8",
+                "opinion": "Unqualified"
+              },
+              "statements": {
+                "revenue": 5352856,
+                "costOfSales": 3474160,
+                "grossProfit": 1878696,
+                "operatingExpenses": 1635122,
+                "operatingProfit": 243574,
+                "depreciation": 160374,
+                "interestExpense": 116199,
+                "profitBeforeTax": 127375,
+                "taxExpense": 30570,
+                "profitAfterTax": 96805,
+                "cash": 528591,
+                "tradeReceivables": 1284784,
+                "inventory": 210115,
+                "currentAssets": 2426447,
+                "nonCurrentAssets": 5632685,
+                "totalAssets": 8059132,
+                "tradePayables": 515615,
+                "borrowings": 2112710,
+                "currentLiabilities": 1640966,
+                "totalLiabilities": 3611401,
+                "totalEquity": 4447731,
+                "operatingCashFlow": 113617,
+                "capitalExpenditure": 353126,
+                "borrowingsRepaid": 261283
+              },
+              "ratiosAndMetrics": {
+                "profitability": {
+                  "grossProfitMargin": 0.351,
+                  "operatingProfitMargin": 0.0455,
+                  "ebitda": 403948,
+                  "ebitdaMargin": 0.0755,
+                  "operatingExpenseRatio": 0.3055,
+                  "netProfitMargin": 0.0181,
+                  "taxEfficiencyRatio": 0.76
+                },
+                "liquidityAndCashFlow": {
+                  "quickRatio": 1.3506,
+                  "cashRatio": 0.3221,
+                  "cashToRevenueRatio": 0.0987,
+                  "operatingCashFlow": 113617,
+                  "operatingCashFlowMargin": 0.0212,
+                  "freeCashFlow": -239509,
+                  "accrualRatio": -0.0021
+                },
+                "operationalEfficiency": {
+                  "cashConversionCycle": 55.5105,
+                  "daysSalesOutstanding": 87.6067,
+                  "daysInventoryOutstanding": 22.075,
+                  "daysPayablesOutstanding": 54.1712,
+                  "inventoryTurnover": 16.5346,
+                  "receivablesTurnover": 4.1663,
+                  "assetTurnoverRatio": 0.6642,
+                  "netWorkingCapital": 785481
+                },
+                "capitalStructure": {
+                  "leverageRatio": 0.812,
+                  "interestCoverageRatio": 2.0962,
+                  "fixedAssetComposition": 0.6989,
+                  "depreciationToAssetRatio": 0.0199,
+                  "debtServiceCoverageRatio": 1.0701
+                }
+              }
+            }
+          ]
+        },
+        "litigation": {
+          "cases": []
+        }
+      },
+      "summary": "Unity Global Trading Sdn. Bhd. is an active private limited company in Selangor retailing textiles and baju kurung.\n\n- **Financials:** Operating cash flow fell from RM228,345 in FY2023 to RM113,617 in FY2024. Audit opinions were unqualified in all reported years.\n- **Litigation:** No cases are recorded.\n- **Ownership:** Director 4 holds a controlling 58.25% stake."
+    },
+    {
+      "record": {
+        "registrationNumber": "SYN-000286",
+        "profile": {
+          "companyName": "Cahaya Seri Catering Sdn. Bhd.",
+          "status": "Active",
+          "companyType": "Private limited company",
+          "incorporationDate": "2017-11-20",
+          "industry": "Food & Beverage",
+          "state": "Sabah",
+          "natureOfBusiness": "Wholesale distribution of frozen food to restaurants",
+          "shareCapital": 500000,
+          "formerNames": []
+        },
+        "relationships": {
+          "directors": [
+            {
+              "name": "Director 1",
+              "designation": "Managing Director",
+              "appointedOn": "2019-03-14"
+            },
+            {
+              "name": "Director 2",
+              "designation": "Executive Director",
+              "appointedOn": "2019-08-03"
+            },
+            {
+              "name": "Director 3",
+              "designation": "Independent Director",
+              "appointedOn": "2024-12-07"
+            }
+          ],
+          "shareholders": [
+            {
+              "type": "individual",
+              "name": "Director 1",
+              "percentage": 98.86
+            },
+            {
+              "type": "individual",
+              "name": "Director 2",
+              "percentage": 1.14
+            }
+          ]
+        },
+        "financials": {
+          "years": [
+            {
+              "financialYear": 2022,
+              "financialYearEnd": "2022-12-31",
+              "audit": {
+                "firm": "Audit Firm 8",
+                "opinion": "Unqualified"
+              },
+              "statements": {
+                "revenue": 4205420,
+                "costOfSales": 2110828,
+                "grossProfit": 2094592,
+                "operatingExpenses": 1755049,
+                "operatingProfit": 339543,
+                "depreciation": 136802,
+                "interestExpense": 111608,
+                "profitBeforeTax": 227935,
+                "taxExpense": 54704,
+                "profitAfterTax": 173231,
+                "cash": 351897,
+                "tradeReceivables": 825782,
+                "inventory": 584930,
+                "currentAssets": 1989489,
+                "nonCurrentAssets": 2548104,
+                "totalAssets": 4537593,
+                "tradePayables": 180127,
+                "borrowings": 2029237,
+                "currentLiabilities": 1107530,
+                "totalLiabilities": 2846627,
+                "totalEquity": 1690966,
+                "operatingCashFlow": 434476,
+                "capitalExpenditure": 263404,
+                "borrowingsRepaid": 259495
+              },
+              "ratiosAndMetrics": {
+                "profitability": {
+                  "grossProfitMargin": 0.4981,
+                  "operatingProfitMargin": 0.0807,
+                  "ebitda": 476345,
+                  "ebitdaMargin": 0.1133,
+                  "operatingExpenseRatio": 0.4173,
+                  "netProfitMargin": 0.0412,
+                  "taxEfficiencyRatio": 0.76
+                },
+                "liquidityAndCashFlow": {
+                  "quickRatio": 1.2682,
+                  "cashRatio": 0.3177,
+                  "cashToRevenueRatio": 0.0837,
+                  "operatingCashFlow": 434476,
+                  "operatingCashFlowMargin": 0.1033,
+                  "freeCashFlow": 171072,
+                  "accrualRatio": -0.0576
+                },
+                "operationalEfficiency": {
+                  "cashConversionCycle": 141.6696,
+                  "daysSalesOutstanding": 71.6719,
+                  "daysInventoryOutstanding": 101.1449,
+                  "daysPayablesOutstanding": 31.1472,
+                  "inventoryTurnover": 3.6087,
+                  "receivablesTurnover": 5.0927,
+                  "assetTurnoverRatio": 0.9268,
+                  "netWorkingCapital": 881959
+                },
+                "capitalStructure": {
+                  "leverageRatio": 1.6834,
+                  "interestCoverageRatio": 3.0423,
+                  "fixedAssetComposition": 0.5616,
+                  "depreciationToAssetRatio": 0.0301,
+                  "debtServiceCoverageRatio": 1.2836
+                }
+              }
+            },
+            {
+              "financialYear": 2024,
+              "financialYearEnd": "2024-12-31",
+              "audit": {
+                "firm": "Audit Firm 8",
+                "opinion": "Unqualified"
+              },
+              "statements": {
+                "revenue": 4419464,
+                "costOfSales": 2196503,
+                "grossProfit": 2222961,
+                "operatingExpenses": 1870247,
+                "operatingProfit": 352714,
+                "depreciation": 143765,
+                "interestExpense": 117289,
+                "profitBeforeTax": 235425,
+                "taxExpense": 56502,
+                "profitAfterTax": 178923,
+                "cash": 304883,
+                "tradeReceivables": 970376,
+                "inventory": 531310,
+                "currentAssets": 2044996,
+                "nonCurrentAssets": 2723547,
+                "totalAssets": 4768543,
+                "tradePayables": 187419,
+                "borrowings": 2132519,
+                "currentLiabilities": 1078905,
+                "totalLiabilities": 2823397,
+                "totalEquity": 1945146,
+                "operatingCashFlow": 220184,
+                "capitalExpenditure": 240472,
+                "borrowingsRepaid": 250177
+              },
+              "ratiosAndMetrics": {
+                "profitability": {
+                  "grossProfitMargin": 0.503,
+                  "operatingProfitMargin": 0.0798,
+                  "ebitda": 496479,
+                  "ebitdaMargin": 0.1123,
+                  "operatingExpenseRatio": 0.4232,
+                  "netProfitMargin": 0.0405,
+                  "taxEfficiencyRatio": 0.76
+                },
+                "liquidityAndCashFlow": {
+                  "quickRatio": 1.403,
+                  "cashRatio": 0.2826,
+                  "cashToRevenueRatio": 0.069,
+                  "operatingCashFlow": 220184,
+                  "operatingCashFlowMargin": 0.0498,
+                  "freeCashFlow": -20288,
+                  "accrualRatio": -0.0087
+                },
+                "operationalEfficiency": {
+                  "cashConversionCycle": 137.2881,
+                  "daysSalesOutstanding": 80.1426,
+                  "daysInventoryOutstanding": 88.2895,
+                  "daysPayablesOutstanding": 31.144,
+                  "inventoryTurnover": 4.1341,
+                  "receivablesTurnover": 4.5544,
+                  "assetTurnoverRatio": 0.9268,
+                  "netWorkingCapital": 966091
+                },
+                "capitalStructure": {
+                  "leverageRatio": 1.4515,
+                  "interestCoverageRatio": 3.0072,
+                  "fixedAssetComposition": 0.5711,
+                  "depreciationToAssetRatio": 0.0301,
+                  "debtServiceCoverageRatio": 1.3511
+                }
+              }
+            }
+          ]
+        },
+        "litigation": {
+          "cases": [
+            {
+              "caseNumber": "CASE-2024-5706",
+              "role": "defendant",
+              "caseType": "Debt recovery",
+              "court": "Magistrates' Court (Sabah)",
+              "filedOn": "2024-10-06",
+              "status": "Judgment entered",
+              "claimAmount": 97600.0
+            },
+            {
+              "caseNumber": "CASE-2024-5447",
+              "role": "defendant",
+              "caseType": "Construction dispute",
+              "court": "Magistrates' Court (Sabah)",
+              "filedOn": "2024-06-03",
+              "status": "Settled",
+              "claimAmount": 68900.0
+            },
+            {
+              "caseNumber": "CASE-2023-1235",
+              "role": "defendant",
+              "caseType": "Employment claim",
+              "court": "Sessions Court (Sabah)",
+              "filedOn": "2023-03-31",
+              "status": "Settled",
+              "claimAmount": 231100.0
+            },
+            {
+              "caseNumber": "CASE-2022-9003",
+              "role": "defendant",
+              "caseType": "Winding-up petition",
+              "court": "High Court (Sabah)",
+              "filedOn": "2022-09-15",
+              "status": "Pending",
+              "claimAmount": 355900.0
+            },
+            {
+              "caseNumber": "CASE-2022-2063",
+              "role": "defendant",
+              "caseType": "Tenancy dispute",
+              "court": "Sessions Court (Sabah)",
+              "filedOn": "2022-08-26",
+              "status": "Pending",
+              "claimAmount": 110600.0
+            },
+            {
+              "caseNumber": "CASE-2022-3841",
+              "role": "defendant",
+              "caseType": "Tenancy dispute",
+              "court": "Magistrates' Court (Sabah)",
+              "filedOn": "2022-02-21",
+              "status": "Dismissed",
+              "claimAmount": 28400.0
+            }
+          ]
+        }
+      },
+      "summary": "Cahaya Seri Catering Sdn. Bhd. is an active private limited company in Sabah wholesaling frozen food to restaurants.\n\n- **Financials:** Operating cash flow fell from RM434,476 in FY2022 to RM220,184 in FY2024. FY2023 financials are missing.\n- **Litigation:** The company is the defendant in a pending winding-up petition with RM355,900 claimed. A debt recovery case with RM97,600 claimed has judgment entered.\n- **Ownership:** Director 1 holds a controlling 98.86% stake."
+    }
+  ]
+}
