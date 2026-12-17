@@ -1,6 +1,6 @@
 # Baseline and v2 evaluation
 
-One generation per version for each of 8 companies. Baseline uses zero-shot prompting. V2 uses two examples from `few_shot_prompt.json`. The judge reviewed anonymous A/B summaries against the source record and expected facts.
+One generation per version for each of 8 companies. Baseline uses zero-shot prompting. V2 uses [two examples](../prompts/v2.json). The judge reviewed anonymous A/B summaries against the source record and expected facts.
 
 | Measure | Baseline | V2 |
 | --- | ---: | ---: |

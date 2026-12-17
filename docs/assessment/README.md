@@ -10,7 +10,7 @@ If you're not applying and just want to try it, go for it. We hope you learn som
 
 1. A **public** repo made from this template. Click **Use this template** → **Create a new repository**, and call it
    whatever you like.
-2. Your summaries in [`summaries/`](summaries/), one `<version>.jsonl` file per version ([format](#the-viewer)).
+2. Your summaries in [`summaries/`](../../summaries/), one `<version>.jsonl` file per version ([format](#the-viewer)).
 3. A `CASE_STUDY.md` at the top level of your repo, with these headings:
    1. What a good summary is for this team, and why
    2. What you built
@@ -54,7 +54,7 @@ a while. They'd like a short summary to read first, so they can decide whether a
 
 ## Your task
 
-Build a system that writes that summary for the companies in [`data/companies.jsonl`](data/companies.jsonl). How
+Build a system that writes that summary for the companies in [`data/companies.jsonl`](../../data/companies.jsonl). How
 would you build it, experiment with it and evaluate it? Do it, then tell us about it in your `CASE_STUDY.md`.
 
 There are 50 companies, but you don't have to use them all. If a sample suits your plan or your model's limits, use a
@@ -108,18 +108,18 @@ your solution and personal details out of it.
 ## The viewer
 
 The viewer shows each company's record with your summaries next to it. Save each version of your summaries as its
-own file in [`summaries/`](summaries/), named `<version>.jsonl`, with one line per company:
+own file in [`summaries/`](../../summaries/), named `<version>.jsonl`, with one line per company:
 
 ```json
 {"registrationNumber": "SYN-000029", "summary": "Your summary, in Markdown"}
 ```
 
 Refresh the page to see a new file, and pick a second version to compare the two side by side. The viewer only reads
-files and never calls a model. Its code is in [`app/`](app/), and you can change it as much as you like.
+files and never calls a model. Its code is in [`app/`](../../app/), and you can change it as much as you like.
 
 ## The data
 
-[`data/companies.jsonl`](data/companies.jsonl) has one company per line, 50 in all, and the records are as of
+[`data/companies.jsonl`](../../data/companies.jsonl) has one company per line, 50 in all, and the records are as of
 31 December 2025.
 
 | Field | What's in it |
