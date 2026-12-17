@@ -10,6 +10,13 @@
   aside { border-right: 1px solid #e4e7eb; }
   section { border-left: 1px solid #e4e7eb; background: #f8fafc; }
   input, select { width: 100%; box-sizing: border-box; padding: 6px; margin-bottom: 8px; font: inherit; }
+  #summaryOnly { display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 6px; background: white; color: inherit; font: inherit; font-weight: 500; cursor: pointer; }
+  #summaryOnly[aria-pressed="true"] { background: #eff6ff; border-color: #93bafc; color: #1e40af; }
+  #summaryOnly span { width: 32px; padding: 3px; box-sizing: border-box; background: #64748b; border-radius: 12px; }
+  #summaryOnly span::before { content: ""; display: block; background: white; width: 12px; height: 12px; border-radius: 50%; }
+  #summaryOnly[aria-pressed="true"] span { background: #2563eb; }
+  #summaryOnly[aria-pressed="true"] span::before { margin-left: auto; }
+  #companyCount { font-size: 13px; margin: 10px 0 6px; }
   ul { list-style: none; padding: 0; margin: 0; }
   li.company { padding: 6px 8px; cursor: pointer; border-radius: 4px; }
   li.company:hover, li.company.active { background: #e6f0ff; }
@@ -34,7 +41,11 @@
 </head>
 <body>
 <aside>
-  <input id="filter" placeholder="Filter companies">
+  <input id="filter" type="search" aria-label="Filter companies" placeholder="Filter companies">
+  <button id="summaryOnly" type="button" aria-pressed="false" aria-controls="companies" disabled>
+    With summaries only <span aria-hidden="true"></span>
+  </button>
+  <div id="companyCount" class="muted" role="status"></div>
   <ul id="companies"></ul>
 </aside>
 <main id="company"><p class="muted">Pick a company.</p></main>
@@ -79,8 +90,9 @@ function markdown(text) {
   return html;
 }
 
-let current = null, tab = "overview";
-const versions = {};
+let current = null, selected = null, tab = "overview";
+const versions = new Map();
+const summarized = new Set();
 
 const tabs = {
   overview: (c) => {
@@ -119,16 +131,16 @@ function renderCompany() {
   $("company").querySelectorAll("nav button").forEach((b) => b.onclick = () => { tab = b.dataset.tab; renderCompany(); });
 }
 
-async function loadVersion(v) {
-  if (v && !versions[v]) versions[v] = await (await fetch(`/api/summaries/${encodeURIComponent(v)}`)).json();
-  return versions[v];
-}
-
-async function renderSummaries() {
+function renderSummaries() {
+  if (!current) return;
   const out = [];
   for (const v of [$("versionA").value, $("versionB").value].filter(Boolean)) {
-    const data = await loadVersion(v);
-    const text = current && data.summaries[current.registrationNumber];
+    const data = versions.get(v);
+    if (!data) {
+      out.push(`<p class="warn">Could not load ${esc(v)}. Refresh to retry.</p>`);
+      continue;
+    }
+    const text = data.summaries[current.registrationNumber]?.trim();
     const warn = data.invalidLines.length ? `<p class="warn">Couldn't read line(s) ${data.invalidLines.join(", ")} of summaries/${esc(v)}.jsonl.</p>` : "";
     out.push(`<div class="summary"><div class="version">${esc(v)}</div>${warn}${text ? markdown(text) : `<p class="muted">No summary for this company in this version.</p>`}</div>`);
   }
@@ -136,22 +148,58 @@ async function renderSummaries() {
 }
 
 async function selectCompany(reg) {
-  current = await (await fetch(`/api/companies/${encodeURIComponent(reg)}`)).json();
+  selected = reg;
   document.querySelectorAll("li.company").forEach((li) => li.classList.toggle("active", li.dataset.reg === reg));
+  current = null;
+  $("summaries").replaceChildren();
+  $("company").innerHTML = reg ? '<p class="muted">Loading…</p>' : '<p class="muted">No matching companies. Try changing the filters.</p>';
+  if (!reg) return;
+  const record = await (await fetch(`/api/companies/${encodeURIComponent(reg)}`)).json();
+  if (reg !== selected) return;
+  current = record;
   renderCompany();
   renderSummaries();
 }
 
+function filterCompanies() {
+  const query = $("filter").value.trim().toLowerCase();
+  const only = $("summaryOnly").getAttribute("aria-pressed") === "true";
+  const items = $("companies").querySelectorAll("li");
+  const visible = [];
+  for (const li of items) {
+    li.hidden = (only && !summarized.has(li.dataset.reg)) || !li.textContent.toLowerCase().includes(query);
+    if (!li.hidden) visible.push(li.dataset.reg);
+  }
+  $("companyCount").textContent = `${visible.length} of ${items.length} companies`;
+  if (!visible.includes(selected)) selectCompany(visible[0] ?? null);
+}
+
 async function init() {
   const list = await (await fetch("/api/companies")).json();
+  const vs = await (await fetch("/api/summaries")).json();
+  await Promise.all(vs.map(async (v) => {
+    const response = await fetch(`/api/summaries/${encodeURIComponent(v)}`);
+    if (!response.ok) return;
+    const data = await response.json();
+    versions.set(v, data);
+    for (const [reg, text] of Object.entries(data.summaries)) {
+      if (text.trim()) summarized.add(reg);
+    }
+  }));
   $("companies").innerHTML = list.map((c) => `<li class="company" data-reg="${esc(c.registrationNumber)}">${esc(c.companyName)}<small>${esc(c.registrationNumber)} · ${esc(c.industry)}</small></li>`).join("");
   $("companies").querySelectorAll("li").forEach((li) => li.onclick = () => selectCompany(li.dataset.reg));
-  $("filter").oninput = (e) => $("companies").querySelectorAll("li").forEach((li) => li.hidden = !li.textContent.toLowerCase().includes(e.target.value.toLowerCase()));
-  const vs = await (await fetch("/api/summaries")).json();
   $("versionA").innerHTML = vs.map((v) => `<option>${esc(v)}</option>`).join("") || `<option value="">none yet</option>`;
   $("versionB").innerHTML = `<option value="">nothing</option>` + vs.map((v) => `<option>${esc(v)}</option>`).join("");
   $("versionA").onchange = $("versionB").onchange = renderSummaries;
-  if (list.length) selectCompany(list[0].registrationNumber);
+  const toggle = $("summaryOnly");
+  toggle.disabled = false;
+  toggle.setAttribute("aria-pressed", String(list.some(c => summarized.has(c.registrationNumber))));
+  toggle.onclick = () => {
+    toggle.setAttribute("aria-pressed", String(toggle.getAttribute("aria-pressed") !== "true"));
+    filterCompanies();
+  };
+  $("filter").oninput = filterCompanies;
+  filterCompanies();
 }
 init();
 </script>
